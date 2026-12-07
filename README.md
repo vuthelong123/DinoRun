@@ -1,40 +1,40 @@
-# DinoRun — 2D Endless Runner (Unity 6 & C#)
+# DinoRun — Game 2D Endless Runner (Unity 6 & C#)
 
-A 2D pixel-art endless runner prototype built in **Unity 6 (`6000.3.30f1`)** and **C#**, focused on responsive gameplay feel, modular C# architecture, and reusable Unity systems.
-
----
-
-## Key Features
-
-- **2-Sprite Looping Parallax Background:** Multi-layer pixel-art environment (Sky, tiled Clouds, Mountains, Ground) driven by a zero-drift 2-sprite horizontal wrap system (`LoopingBackground`, `MapController`) with a static 2D ground collider.
-- **Automated Day / Night Cycle:** Smoothly transitions sky, clouds, mountains, and ground lighting every **100 points** (`0–99` Day → `100–199` Night → `200–299` Day, repeating continuously) via `DayNightCycle`.
-- **Object Pooling Spawner:** Pre-warmed `Queue`-based **Object Pooling** (`ObstaclePool`, `ObstacleSpawner`, `Hazard`) that spawns and recycles multiple hazard prefabs (`Crate`, `CrateDouble`, animated `Frog`, and dual-altitude `Eagle`) without runtime `Instantiate` / `Destroy` churn, scaling speed and cadence progressively.
-- **Responsive Player Controller & 2D Animations:** Built with **Unity's New Input System** and **2D Physics** (`PlayerController`) featuring variable jump height, coyote time, jump buffering, mid-air fast-fall, and crouch with dynamic `BoxCollider2D` resizing to duck underneath high-flying Eagles, synchronized with an Animator state machine (`Dino_Run`, `Dino_Jump`, `Dino_Crouch`).
-- **Complete Game Loop, Audio & HUD:** Press-Space start screen, trigger-based Game Over, live score & `PlayerPrefs` high-score persistence, instant pool-reset Restart, Quit button, uGUI + TextMesh Pro HUD (`GameHUDController`), and dedicated BGM/SFX playback (`AudioManager`).
+Dự án game 2D pixel-art chạy vô tận (**Endless Runner**) được xây dựng bằng **Unity 6 (`6000.3.30f1`)** và **C#**, tập trung vào cảm giác điều khiển mượt, cấu trúc code rõ ràng theo từng module và áp dụng các kỹ thuật phổ biến trong làm game Unity 2D.
 
 ---
 
-## Controls
+## Tính năng chính
 
-| Action | Keys |
+- **Looping Parallax Background (2 Sprite nối đuôi nhau):** Map pixel-art nhiều lớp (Bầu trời, Mây, Núi, Mặt đất) cuộn vô tận theo tốc độ Parallax khác nhau bằng cơ chế 2 Sprite nối đuôi không hở khe (`LoopingBackground`, `MapController`), kết hợp 1 `BoxCollider2D` mặt đất cố định.
+- **Chu kỳ Ngày ↔ Đêm theo mốc điểm:** Tự động chuyển màu mượt mà cho Camera và các lớp map cứ mỗi **100 điểm** (`0–99` Ngày → `100–199` Đêm → `200–299` Ngày, lặp liên tục) thông qua `DayNightCycle`.
+- **Spawner sử dụng Object Pooling:** Hệ thống **Object Pooling** dùng `Queue` khởi tạo sẵn (pre-warm) (`ObstaclePool`, `ObstacleSpawner`, `Hazard`) để sinh và tái sử dụng các Prefab chướng ngại vật & quái (`Crate`, `CrateDouble`, `Frog` có animation, `Eagle` bay 2 độ cao), tự tăng tốc độ dần theo thời gian và không gọi `Instantiate`/`Destroy` liên tục trong lúc chơi.
+- **Điều khiển Player mượt & Animation 2D:** Sử dụng **Unity New Input System** và **Legacy 2D Physics** (`PlayerController`) gồm: nhảy biến thiên độ cao (hỗ trợ *coyote time* & *jump buffer*), rơi nhanh trên không (*fast-fall*), cúi xuống tự thu nhỏ `BoxCollider2D` để chui qua Đại bàng bay cao, đồng bộ với máy trạng thái **Animator** (`Dino_Run`, `Dino_Jump`, `Dino_Crouch`).
+- **Vòng lặp game, Âm thanh & Giao diện (uGUI / TextMesh Pro):** Màn hình chờ bấm `Space` để bắt đầu, va chạm Trigger kích hoạt Game Over, tính điểm theo thời gian & lưu kỷ lục High Score bằng `PlayerPrefs`, nút `RESTART` tái sử dụng toàn bộ Object Pool tức thì, nút `QUIT` thoát game (`GameHUDController`), cùng hệ thống quản lý nhạc nền BGM & hiệu ứng SFX (`AudioManager`).
+
+---
+
+## Phím điều khiển
+
+| Hành động | Phím bấm |
 | :--- | :--- |
-| **Start Game** | `Space` |
-| **Jump** *(tap for short hop, hold for full jump)* | `Space`, `W`, or `Up Arrow` |
-| **Crouch** *(on ground)* / **Fast-Fall** *(in mid-air)* | Hold `Down Arrow`, `S`, or `Left Ctrl` |
-| **Restart** *(on Game Over)* | `Space`, `R`, or click `RESTART` |
-| **Quit** | Click `QUIT` button |
+| **Bắt đầu game** | `Space` |
+| **Nhảy** *(nhấn nhanh để nhảy thấp, giữ lâu hơn để nhảy cao)* | `Space`, `W`, hoặc `Mũi tên Lên` |
+| **Cúi** *(trên mặt đất)* / **Rơi nhanh** *(trên không)* | Giữ `Mũi tên Xuống`, `S`, hoặc `Left Ctrl` |
+| **Chơi lại** *(khi Game Over)* | `Space`, `R`, hoặc bấm nút `RESTART` |
+| **Thoát game** | Bấm nút `QUIT` |
 
 ---
 
-## Project Structure
+## Cấu trúc thư mục chính
 
 ```text
 Assets/
 ├── Animations/
-│   ├── Enemies/         # Frog_Idle, Eagle_Fly clips & Animator Controllers
+│   ├── Enemies/         # Animation & Animator Controller của Frog, Eagle
 │   └── Player/          # Dino_Run, Dino_Jump, Dino_Crouch & PlayerAnimator
-├── Audio/               # BGM (MusicBackGround) and SFX (CrackEgg, Jump, Hurt, Tap)
-├── Prefabs/Hazards/     # Crate, CrateDouble, Frog, Eagle prefabs
+├── Audio/               # Nhạc nền (MusicBackGround) & SFX (CrackEgg, Jump, Hurt, Tap)
+├── Prefabs/Hazards/     # Prefab Crate, CrateDouble, Frog, Eagle
 ├── Scenes/
 │   └── SampleScene.unity
 ├── Scripts/
@@ -43,19 +43,19 @@ Assets/
 │   ├── Obstacles/       # Hazard.cs, ObstaclePool.cs, ObstacleSpawner.cs
 │   ├── Player/          # PlayerController.cs
 │   └── UI/              # GameHUDController.cs
-├── enemy/               # Pixel-art enemy sprites
-├── map/                 # Sky, Clouds, Mountains, Ground sprites
-├── obstacle/            # Crate sprite sheet
-└── player/              # Dino sprite sheet
+├── enemy/               # Sprite sheet quái (Frog, Eagle)
+├── map/                 # Sprite nền (Trời, Mây, Núi, Mặt đất)
+├── obstacle/            # Sprite thùng gỗ (Crate)
+└── player/              # Sprite sheet khủng long (Move)
 ```
 
 ---
 
-## How to Run
+## Cách tải và chạy dự án
 
-1. Clone this repository:
+1. Clone repository về máy:
    ```bash
    git clone https://github.com/vuthelong123/DinoRun.git
    ```
-2. Open the project folder in **Unity Hub** using **Unity `6000.3.30f1`** (or compatible Unity 6 version).
-3. Open `Assets/Scenes/SampleScene.unity` and press **Play**.
+2. Mở thư mục dự án trong **Unity Hub** bằng phiên bản **Unity `6000.3.30f1`** (hoặc bản Unity 6 tương thích).
+3. Mở scene `Assets/Scenes/SampleScene.unity` và nhấn **Play** để chơi thử.
